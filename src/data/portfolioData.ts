@@ -7,7 +7,7 @@ export const PERSONAL_INFO = {
   status: "Open for Internship & Full-time Roles",
   location: "Indonesia",
   bio: "Mahasiswa / Fresh Graduate yang berfokus pada pengembangan perangkat lunak modern, integrasi model AI/LLM ke aplikasi web, dan otomasi deployment menggunakan Docker & CI/CD.",
-  resumeUrl: "/resume.pdf", // Taruh file CV kamu di folder public/resume.pdf nanti
+resumeUrl: "/Immanuel_Tampubolon_CV.pdf",
   socials: {
     github: "https://github.com/immanueltampubolon594",
     linkedin: "https://linkedin.com/in/immanueltampubolon594",
