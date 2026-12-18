@@ -1,69 +1,73 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState } from "react";
+import FullSidebar from "@/components/navigation/FullSidebar";
+import Hero from "@/components/sections/Hero";
+import AboutSection from "@/components/sections/AboutSection";
+import ProjectsSection from "@/components/sections/ProjectsSection";
+import SkillsSection from "@/components/sections/SkillsSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
+import CertificatesSection from "@/components/sections/CertificatesSection"; // <-- Ditambah baris ini saja
+import ContactSection from "@/components/sections/ContactSection";
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState("hero");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="relative min-h-screen bg-[#070a12] text-slate-100 antialiased flex selection:bg-cyan-500 selection:text-slate-950 overflow-x-hidden font-sans">
+      
+      {/* ================= CAHAYA ATMOSFER DI BELAKANG KARTU ================= */}
+      
+      {/* 1. Aurora Cyan di Belakang Kartu Kiri (Teks Hero) */}
+      <div className="fixed top-1/4 left-[20%] w-[550px] h-[450px] bg-gradient-to-tr from-cyan-500/20 via-sky-600/15 to-transparent blur-[120px] pointer-events-none -z-10" />
+
+      {/* 2. Aurora Indigo/Blue di Belakang Kartu Kanan (Foto Jas) */}
+      <div className="fixed top-1/3 right-[5%] w-[500px] h-[550px] bg-gradient-to-bl from-blue-600/20 via-indigo-700/15 to-transparent blur-[130px] pointer-events-none -z-10" />
+
+      {/* 3. Top Rim Spotlight (Pendaran Halus dari Atas Tengah) */}
+      <div className="fixed -top-24 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-cyan-400/10 blur-[110px] pointer-events-none -z-10" />
+
+      {/* 4. Tekstur Titik Micro-Dot Halus (Memberi Struktur Tanpa Bikin Silau) */}
+      <div 
+        className="fixed inset-0 pointer-events-none -z-20 opacity-25"
+        style={{
+          backgroundImage: `radial-gradient(rgba(34, 211, 238, 0.3) 1px, transparent 1px)`,
+          backgroundSize: '28px 28px'
+        }}
+      />
+
+      {/* ================= SIDEBAR ================= */}
+      <FullSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+
+      {/* ================= KONTEN UTAMA ================= */}
+      <div className="flex-1 lg:pl-64 flex flex-col min-h-screen w-full">
+        <main className={`w-full max-w-6xl mx-auto px-6 py-10 lg:py-14 flex flex-col flex-1 ${activeTab === "projects" ? "justify-start" : "justify-center"}`}>
+          {activeTab === "hero" && <Hero />}
+          {activeTab === "about" && <AboutSection />}
+          {activeTab === "projects" && <ProjectsSection />}
+          {activeTab === "skills" && (
+            <div className="w-full bg-[#080d1a]/80 rounded-3xl p-8 border border-white/[0.08] backdrop-blur-2xl shadow-2xl">
+              <SkillsSection />
+            </div>
+          )}
+        {activeTab === "experience" && (
+            <div className="w-full bg-[#080d1a]/80 rounded-3xl p-8 border border-white/[0.08] backdrop-blur-2xl shadow-2xl -mt-8">
+              <ExperienceSection />
+            </div>
+          )}
+          {activeTab === "certificates" && (
+           <div className="w-full bg-[#080d1a]/80 rounded-3xl p-8 border border-white/[0.08] backdrop-blur-2xl shadow-2xl -mt-8">
+              <CertificatesSection />
+            </div>
+          )}
+          {activeTab === "contact" && (
+          <div className="w-full bg-[#080d1a]/80 rounded-3xl p-8 border border-white/[0.08] backdrop-blur-2xl shadow-2xl -mt-8">
+              <ContactSection />
+            </div>
+          )}
+        </main>
+      </div>
+
     </div>
   );
 }
